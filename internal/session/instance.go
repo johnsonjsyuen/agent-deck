@@ -617,6 +617,21 @@ func (i *Instance) buildCodexCommand(baseCommand string) string {
 	return envPrefix + baseCommand
 }
 
+// buildRovodevCommand builds the command for Rovodev (acli rovodev run)
+func (i *Instance) buildRovodevCommand(baseCommand string) string {
+	if i.Tool != "rovodev" {
+		return baseCommand
+	}
+
+	envPrefix := i.buildEnvSourceCommand()
+
+	if baseCommand == "rovodev" {
+		return envPrefix + "acli rovodev run"
+	}
+
+	return envPrefix + baseCommand
+}
+
 // detectOpenCodeSessionAsync detects the OpenCode session ID after startup
 // OpenCode generates session IDs internally (format: ses_XXXXX)
 // We query "opencode session list --format json" and match by project directory,
@@ -1108,6 +1123,8 @@ func (i *Instance) Start() error {
 		command = i.buildCodexCommand(i.Command)
 		// Record start time for session ID detection (Unix millis)
 		i.CodexStartedAt = time.Now().UnixMilli()
+	case "rovodev":
+		command = i.buildRovodevCommand(i.Command)
 	default:
 		// Check if this is a custom tool with session resume config
 		if toolDef := GetToolDef(i.Tool); toolDef != nil {
@@ -1186,6 +1203,8 @@ func (i *Instance) StartWithMessage(message string) error {
 		command = i.buildClaudeCommand(i.Command)
 	case "gemini":
 		command = i.buildGeminiCommand(i.Command)
+	case "rovodev":
+		command = i.buildRovodevCommand(i.Command)
 	default:
 		// Check if this is a custom tool with session resume config
 		if toolDef := GetToolDef(i.Tool); toolDef != nil {

@@ -859,6 +859,7 @@ func GetCustomToolNames() []string {
 	builtins := map[string]bool{
 		"claude": true, "gemini": true, "opencode": true,
 		"codex": true, "shell": true, "cursor": true, "aider": true,
+		"rovodev": true,
 	}
 
 	var names []string
@@ -893,6 +894,8 @@ func GetToolIcon(toolName string) string {
 		return "💻"
 	case "cursor":
 		return "📝"
+	case "rovodev":
+		return "🚀"
 	case "shell":
 		return "🐚"
 	default:

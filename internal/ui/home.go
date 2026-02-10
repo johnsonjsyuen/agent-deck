@@ -4473,6 +4473,8 @@ func (h *Home) createSessionInGroupWithWorktreeAndOptions(name, path, command, g
 			tool = "codex"
 		case "opencode":
 			tool = "opencode"
+		case "rovodev":
+			tool = "rovodev"
 		default:
 			// Check custom tools: tool identity stays as the custom name (e.g. "glm")
 			// so config lookup works, but command resolves to the actual binary (e.g. "claude")
@@ -6495,6 +6497,13 @@ func (h *Home) renderLaunchingState(inst *session.Instance, width int, startTime
 			toolDesc = "Resuming OpenCode session..."
 		} else {
 			toolDesc = "Starting OpenCode..."
+		}
+	case "rovodev":
+		toolName = "Rovodev"
+		if isResuming {
+			toolDesc = "Resuming Rovodev session..."
+		} else {
+			toolDesc = "Starting Rovodev..."
 		}
 	default:
 		toolName = "Shell"

@@ -66,6 +66,9 @@ func (d *PromptDetector) HasPrompt(content string) bool {
 			strings.Contains(content, "Continue?") ||
 			d.hasLineEndingWith(content, ">")
 
+	case "rovodev":
+		return d.hasLineEndingWith(content, ">")
+
 	default:
 		// Generic shell - check for common prompts
 		return d.hasShellPrompt(content)

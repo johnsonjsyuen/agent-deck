@@ -61,6 +61,10 @@ func DefaultRawPatterns(toolName string) *RawPatterns {
 		return &RawPatterns{
 			PromptPatterns: []string{"How can I help"},
 		}
+	case "rovodev":
+		return &RawPatterns{
+			PromptPatterns: []string{"> "},
+		}
 	case "shell":
 		return &RawPatterns{
 			PromptPatterns: []string{"$ ", "# ", "% "},

@@ -158,6 +158,9 @@ func detectToolFromName(name string) string {
 	if strings.Contains(nameLower, "codex") {
 		return "codex"
 	}
+	if strings.Contains(nameLower, "rovodev") || strings.Contains(nameLower, "rovo") {
+		return "rovodev"
+	}
 
 	return "shell"
 }

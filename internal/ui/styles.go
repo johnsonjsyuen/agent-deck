@@ -183,6 +183,7 @@ const (
 	IconGemini   = "✨"
 	IconOpenCode = "🌐"
 	IconCodex    = "💻"
+	IconRovodev  = "🚀"
 	IconShell    = "🐚"
 )
 
@@ -513,6 +514,7 @@ func initStyles() {
 		"codex":    lipgloss.NewStyle().Foreground(ColorCyan),
 		"aider":    lipgloss.NewStyle().Foreground(ColorRed),
 		"cursor":   lipgloss.NewStyle().Foreground(ColorAccent),
+		"rovodev":  lipgloss.NewStyle().Foreground(ColorGreen),
 		"shell":    lipgloss.NewStyle().Foreground(ColorText),
 		"opencode": lipgloss.NewStyle().Foreground(ColorText),
 	}
@@ -587,6 +589,8 @@ func ToolIcon(tool string) string {
 		return IconCodex
 	case "cursor":
 		return "📝"
+	case "rovodev":
+		return IconRovodev
 	case "shell":
 		return IconShell
 	default:
@@ -608,6 +612,8 @@ func ToolColor(tool string) lipgloss.Color {
 		return ColorRed // Red for Aider
 	case "cursor":
 		return ColorAccent // Blue for Cursor
+	case "rovodev":
+		return ColorGreen // Green for Rovodev
 	default:
 		return ColorTextDim // Default gray
 	}
